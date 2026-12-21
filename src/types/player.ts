@@ -104,6 +104,24 @@ export interface PlayerCardStats {
   phy: number;
 }
 
+export interface PlayerTrait {
+  name: string;
+  tier: 'gold' | 'silver';
+  /** Short icon key mapped in PlayerCard UI */
+  icon:
+    | 'finesse'
+    | 'trickster'
+    | 'tikitaka'
+    | 'power'
+    | 'flair'
+    | 'speed'
+    | 'pass'
+    | 'aerial'
+    | 'shield'
+    | 'playmaker'
+    | 'glove';
+}
+
 export interface PlayerCard {
   id: string;
   /** Full display name, e.g. "Kylian Mbappé" */
@@ -120,6 +138,10 @@ export interface PlayerCard {
   event: string;
   /** Optional sub-tier/label such as "Icon", "Hero", "UTOTY", "UTOTS", "Honourable Mention" */
   cardTier?: string;
+  /** Whether this card is an Icon card */
+  isIcon?: boolean;
+  /** Gold & silver PlayStyle / trait badges (golden rendered first, silver next) */
+  traits?: PlayerTrait[];
   /** Calendar year of release (2024, 2025, 2026, etc.) */
   year: number;
   /** Game cycle label, e.g. "FC Mobile 24", "FC Mobile 25", "FC Mobile 26" */
