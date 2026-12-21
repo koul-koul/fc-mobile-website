@@ -2,6 +2,8 @@
 
 A fast FC Mobile player card database and rank-up position finder built with React, Vite, and TypeScript.
 
+**Live Demo:** [https://koul-koul.github.io/fc-mobile-website/](https://koul-koul.github.io/fc-mobile-website/)
+
 ## Features
 
 - **Player Search** — Diacritic-insensitive and alias-aware search across player names, nicknames, clubs, nations, and events (`mbappe` finds `Mbappé`, `r9` finds `Ronaldo Nazário`, etc.).
@@ -22,3 +24,7 @@ npm run build
 ## Data Note
 
 EA does not offer an official public API covering every historical FC Mobile card, event, year, and rank-up position. This project ships with a curated starter dataset covering major FC Mobile 24–26 players, events, and alternate positions, plus a built-in JSON/CSV importer so you can load full community exports anytime.
+
+## License
+
+Released under the [MIT License](LICENSE).
