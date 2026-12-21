@@ -132,6 +132,8 @@ export interface PlayerCard {
   stats: PlayerCardStats;
   /** Optional note about this card (e.g. "Icon card", "Dynamic image") */
   notes?: string;
+  /** Optional URL to a custom/external player render image */
+  imageUrl?: string;
   /** Whether stats are exact/verified or representative */
   isVerifiedData?: boolean;
 }

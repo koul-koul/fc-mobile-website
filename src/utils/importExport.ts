@@ -242,6 +242,10 @@ function buildCardFromRecord(
     typeof record.notes === 'string' && record.notes.trim()
       ? record.notes.trim()
       : undefined;
+  const imageUrl =
+    typeof record.imageUrl === 'string' && /^https?:\/\//i.test(record.imageUrl.trim())
+      ? record.imageUrl.trim()
+      : undefined;
 
   const isVerifiedData =
     typeof record.isVerifiedData === 'boolean'
@@ -269,6 +273,7 @@ function buildCardFromRecord(
     skillMoves: Math.max(1, Math.min(5, Math.round(parseNumber(record.skillMoves, 4)))),
     stats: parseStats(record, baseOvr),
     notes,
+    imageUrl,
     isVerifiedData,
   };
 }
@@ -439,6 +444,8 @@ export function parseImportedCards(
     def: 'def',
     phy: 'phy',
     notes: 'notes',
+    imageurl: 'imageUrl',
+    image_url: 'imageUrl',
     isverifieddata: 'isVerifiedData',
   };
 

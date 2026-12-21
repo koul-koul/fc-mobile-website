@@ -94,14 +94,14 @@
   z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.78rem;
-  padding: 0.95rem 1rem 0.85rem;
+  gap: 0.58rem;
+  padding: 0.85rem 0.9rem 0.8rem;
   height: 100%;
   background: linear-gradient(
     180deg,
-    rgba(6, 10, 17, 0.18) 0%,
-    rgba(6, 10, 17, 0.56) 54%,
-    rgba(6, 10, 17, 0.82) 100%
+    rgba(6, 10, 17, 0.14) 0%,
+    rgba(6, 10, 17, 0.52) 58%,
+    rgba(6, 10, 17, 0.84) 100%
   );
 }
 

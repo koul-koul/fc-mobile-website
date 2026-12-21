@@ -17,6 +17,7 @@ import {
   RANK_TIERS,
   RankLevel,
 } from '../types/player';
+import { CardArtwork } from './CardArtwork';
 import { MiniPitch } from './MiniPitch';
 import './CardDetailModal.css';
 
@@ -155,6 +156,7 @@ export function CardDetailModal({
           <div className="detail-modal__header-overlay" aria-hidden="true" />
           <div className="detail-modal__header-content">
             <div className="detail-modal__hero-left">
+              <CardArtwork card={card} selectedRank={selectedRank} size="modal" />
               <div className="detail-modal__ovr-badge">
                 <motion.span
                   key={liveOvr}

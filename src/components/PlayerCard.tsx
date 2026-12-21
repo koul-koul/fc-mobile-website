@@ -1,6 +1,7 @@
 import { type CSSProperties, type MouseEvent, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, ChevronRight, Lock } from 'lucide-react';
+import { CardArtwork } from './CardArtwork';
 import { getEventMeta } from '../data/events';
 import {
   CardMatchInfo,
@@ -168,7 +169,9 @@ export function PlayerCard({
           </div>
         </div>
 
-        {/* Identity Block */}
+        {/* Identity & Sculpted Event Card Art */}
+        <CardArtwork card={card} selectedRank={selectedRank} size="card" />
+
         <div className="player-card__identity">
           <h3 className="player-card__name" title={card.name}>
             {card.shortName}
