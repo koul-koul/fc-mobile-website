@@ -1,0 +1,123 @@
+.mini-pitch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.mini-pitch__frame {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  border-radius: var(--radius-md, 12px);
+  border: 1px solid rgba(52, 211, 153, 0.24);
+  background: #061913;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 12px 28px rgba(0, 0, 0, 0.42);
+  overflow: hidden;
+}
+
+.mini-pitch__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mini-pitch__direction {
+  position: absolute;
+  top: 7px;
+  right: 10px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(167, 243, 208, 0.62);
+  pointer-events: none;
+  text-transform: uppercase;
+}
+
+.mini-pitch__marker {
+  transition: opacity 0.22s ease;
+}
+
+.mini-pitch__marker--locked {
+  opacity: 0.68;
+}
+
+.mini-pitch__marker--unlocked,
+.mini-pitch__marker--primary {
+  opacity: 1;
+}
+
+@keyframes pitchMarkerPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(16, 185, 129, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 10px rgba(245, 158, 11, 0.65));
+  }
+}
+
+.mini-pitch__marker--primary {
+  animation: pitchMarkerPulse 2.8s ease-in-out infinite;
+}
+
+.mini-pitch__links line {
+  transition: stroke-opacity 0.25s ease, stroke-width 0.25s ease;
+}
+
+.mini-pitch__marker--highlighted {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mini-pitch__marker--primary {
+    animation: none;
+  }
+}
+
+.mini-pitch__legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-secondary, #cbd5e1);
+}
+
+.mini-pitch__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mini-pitch__legend-item--muted {
+  color: var(--text-muted, #64748b);
+  font-weight: 500;
+}
+
+.mini-pitch__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.mini-pitch__dot--primary {
+  background: var(--gold, #f59e0b);
+  border: 1.5px solid #062219;
+  box-shadow: 0 0 0 1.5px var(--gold, #f59e0b);
+}
+
+.mini-pitch__dot--unlocked {
+  background: var(--accent, #10b981);
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);
+}
+
+.mini-pitch__dot--locked {
+  background: transparent;
+  border: 1.5px dashed var(--text-secondary, #94a3b8);
+}
